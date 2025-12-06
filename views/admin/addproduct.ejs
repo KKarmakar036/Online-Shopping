@@ -1,0 +1,81 @@
+<%- include('./common/head')%>
+    <%- include('./common/header')%>
+        <div class="container mt-5 form-container" >
+            <h2 class="text-center mb-4" style="color: navy; text-transform: uppercase;">Create Product</h2>
+            <form action="/admin/creatproduct" method="post" enctype="multipart/form-data">
+                <!-- Product Name -->
+                <div class="form-group">
+                    <label for="productName">Name:</label>
+                    <input type="text" class="form-control" name="name" placeholder="Enter product name" required />
+                </div>
+
+                <!-- Product Price -->
+                <div class="form-group">
+                    <label for="price">Price:</label>
+                    <input type="text" class="form-control" name="price" placeholder="Enter product price" />
+                </div>
+
+                <!-- Product Color -->
+                <div class="form-group">
+                    <label for="color">Color:</label>
+                    <ul class="form-control" style="display: flex; gap: 20px;">
+                        <li style="list-style-type: none;">
+                            <label class="form-check-label" for="firstCheckbox">Black</label>
+                            <input class="form-check-input me-1" type="checkbox" name="color" value="Black" id="firstCheckbox">
+                        </li>
+                        <li style="list-style-type: none;">
+                            <label class="form-check-label" for="secondCheckbox">Blue</label>
+                            <input class="form-check-input me-1" type="checkbox" name="color" value="Blue" id="secondCheckbox">
+                        </li>
+                        <li style="list-style-type: none;">
+                            <label class="form-check-label" for="thirdCheckbox">Red</label>
+                            <input class="form-check-input me-1" type="checkbox" name="color" value="Red" id="thirdCheckbox">
+                        </li>
+                        <li style="list-style-type: none;">
+                            <label class="form-check-label" for="thirdCheckbox">white</label>
+                            <input class="form-check-input me-1" type="checkbox" name="color" value="white" id="thirdCheckbox">
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Product Size -->
+                <div class="form-group">
+                    <label for="size">size:</label>
+                    <ul class="form-control" style="display: flex; gap: 20px;">
+                        <li style="list-style-type: none;">
+                            <label class="form-check-label" for="firstCheckbox">s</label>
+                            <input class="form-check-input me-1" type="checkbox" name="size" value="s" id="firstCheckbox">
+                        </li>
+                        <li style="list-style-type: none;">
+                            <label class="form-check-label" for="secondCheckbox">m</label>
+                            <input class="form-check-input me-1" type="checkbox" name="size" value="m" id="secondCheckbox">
+                        </li>
+                        <li style="list-style-type: none;">
+                            <label class="form-check-label" for="thirdCheckbox">l</label>
+                            <input class="form-check-input me-1" type="checkbox" name="size" value="l" id="thirdCheckbox">
+                        </li>
+                        <li style="list-style-type: none;">
+                            <label class="form-check-label" for="thirdCheckbox">xl</label>
+                            <input class="form-check-input me-1" type="checkbox" name="size" value="xl" id="thirdCheckbox">
+                        </li>
+                    </ul>
+                </div>
+
+              
+                <!-- Product deception -->
+                <div class="form-group">
+                    <label for="deception">Decption:</label>
+                    <input type="text" class="form-control" name="deception" placeholder="Enter product deception" />
+                </div>
+
+                <!-- Product image -->
+                <div class="form-group">
+                    <label for="Image">Select image:</label>
+                    <input type="file" class="form-control" name="photo" multiple />
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit" class="btn btn-primary">Submit</button>
+            </form>
+        </div>
+        <%- include('./common/footer')%>

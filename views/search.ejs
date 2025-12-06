@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <!-- Basic -->
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <!-- Mobile Metas -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+  <!-- Site Metas -->
+  <meta name="keywords" content="" />
+  <meta name="description" content="" />
+  <meta name="author" content="" />
+
+  <title><%=title%></title>
+
+  <!-- bootstrap core css -->
+  <link rel="stylesheet" type="text/css" href="/css/bootstrap.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+  <!-- fonts style -->
+  <link href="https://fonts.googleapis.com/css?family=Dosis:400,500|Poppins:400,700&display=swap" rel="stylesheet" />
+  <!-- Custom styles for this template -->
+  <link href="/css/style.css" rel="stylesheet" />
+  <!-- responsive style -->
+  <link href="/css/responsive.css" rel="stylesheet" />
+  <link rel="shortcut icon" href="../../assets/images/favicon.png" />
+</head>
+<style>
+  .product_box{
+    height: auto; 
+    box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+    border-radius: 10px;
+    background-color: rgb(243,243,243);
+    transition: 0.4s;
+  }
+  .product_box:hover{
+    box-shadow: rgba(61, 9, 205, 0.35) 0px 5px 15px, rgb(70, 4, 211) 0px 0px 0px 3px;;
+  }
+  .product_img_box{
+    width: 100%;
+    height: 250px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content:center;
+    align-items: center;
+    gap: 10px;
+  }
+  .box_img{
+    width: 200px;
+    height: 200px;
+  }
+  .box_img img{
+    width: 200px;
+    height: 200px;
+  }
+  .btn{
+    width: 100%;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    padding-top: 2%;
+  }
+  .btn_E{
+    background-color: navy;
+    padding: 5% 13%;
+    color: white;
+    border-radius: 50px;
+    transition: 0.4s;
+  }
+  .btn_E:hover{
+    background-color: white;
+    border: 1px solid navy;
+    color: navy;
+  }
+  .btn_D{
+    background-color: red;
+    padding: 5% 13%;
+    color: white;
+    border-radius: 50px;
+    transition: 0.4s;
+  }
+  .btn_D:hover{
+    background-color: white;
+    border: 1px solid red;
+    color: red;
+  }
+  .P_massage{
+    text-align: center;
+    color: green;
+    padding: 2%;
+  }
+  .product_btn{
+    padding: 2%;
+    display: flex;
+    justify-content: end;
+  }
+  .sharch_inner{
+    display: flex;
+    align-items: center;
+    justify-content: end;
+    padding: 2%;
+  }
+  .sharch_inner form{
+    display: flex;
+    align-items: center;
+  }
+  @media screen and (max-width:567px) {
+    .sharch_inner{
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .allsharch_btn{
+      margin-right: 10px;
+    }
+  }
+</style>
+
+<body class="sub_page">
+  <%- include('./common/header')%>
+  <!-- products section -->
+  <section class="products_section">
+    <div class="heading_container">
+      <h2>
+        Search Products In Store
+      </h2>
+    </div>
+      <section class="sharch_inner">
+        <form action="/search" method="get">
+          <input type="text" class="form-control border-success " style="text-transform: capitalize;"  name="name" placeholder="Search products..." required>
+          <!-- <input type="number"  name="minPrice" class="form-control border-success mx-3" style="width: 10%;" placeholder="Minimum"> -->
+          <!-- <input type="number" name="maxPrice" class="form-control border-success " style="width: 10%;" placeholder="Maximum"> -->
+          <button type="submit" class="btn   btn-primary mx-2">Search</button>
+        </form>
+        <div class="btn-group  allsharch_btn">
+          <a href="/product" class="btn btn-warning ms-2">All Product</a>
+        </div>
+      </section>
+      <%if(product.length>0){%>
+      <div class="product_container">
+        <%for(let i of product){%>
+          <a href="/details/<%=i.name%>">
+            <div class="product_box">
+              <div class="product_img_box">
+                <div class="box_img">
+                  <img src="<%=i.photo[0]%>" alt=""/>
+                </div>
+              </div>
+              <div class="product_detail-box pb-3">
+                <h4 style="text-transform: capitalize;"><%=i.name%></h4>
+                <span>
+                 $<%=i.price%>
+                </span>
+              </div>
+            </div>
+          </a>
+          <%}%>
+      </div>
+      <%}else{%>
+        <h3 class="P_massage" style="font-weight: bold; color: red;" >No Products Data</h3>
+        <%}%>
+  </section>
+
+  <!-- end products section -->
+ 
+  <!-- end find section -->
+
+  <%- include('./common/footer')%>

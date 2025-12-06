@@ -1,0 +1,82 @@
+<%- include('./common/head')%>
+    <%- include('./common/header')%>
+        <div class="container mt-5 form-container">
+            <h2 class="text-center mb-4" style="color: navy; text-transform: uppercase;">Edit Product</h2>
+            <form action="/admin/update/<%=product._id%>" method="post" enctype="multipart/form-data">
+                <!-- Product Name -->
+                <div class="form-group">
+                    <label for="productName">Name:</label>
+                    <input type="text" class="form-control" name="name" placeholder="Enter product name" value="<%=product.name%>" />
+                </div>
+
+                <!-- Product Price -->
+                <div class="form-group">
+                    <label for="price">Price:</label>
+                    <input type="text" class="form-control" name="price" placeholder="Enter product price" value="<%=product.price%>"/>
+                </div>
+
+                <!-- Product Color -->
+                <div class="form-group">
+                    <label for="color">Color:</label>
+                    <ul class="form-control" style="display: flex; gap: 20px;">
+                        <li style="list-style-type: none;">
+                            <label class="form-check-label" for="firstCheckbox">Black</label>
+                            <input class="form-check-input me-1" type="checkbox" name="color" value="Black" id="firstCheckbox" <%=product.color.includes('Black') ? 'checked' : '' %>>
+                        </li>
+                        <li style="list-style-type: none;">
+                            <label class="form-check-label" for="secondCheckbox">Blue</label>
+                            <input class="form-check-input me-1" type="checkbox" name="color" value="Blue" id="secondCheckbox" <%=product.color.includes('Blue') ? 'checked' : '' %>>
+                        </li>
+                        <li style="list-style-type: none;">
+                            <label class="form-check-label" for="thirdCheckbox">Red</label>
+                            <input class="form-check-input me-1" type="checkbox" name="color" value="Red" id="thirdCheckbox" <%=product.color.includes('Red') ? 'checked' : '' %>>
+                        </li>
+                        <li style="list-style-type: none;">
+                            <label class="form-check-label" for="thirdCheckbox">white</label>
+                            <input class="form-check-input me-1" type="checkbox" name="color" value="white" id="thirdCheckbox" <%=product.color.includes('white') ? 'checked' : '' %>>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Product Size -->
+                <div class="form-group">
+                    <label for="size">size:</label>
+                    <ul class="form-control" style="display: flex; gap: 20px;">
+                        <li style="list-style-type: none;">
+                            <label class="form-check-label" for="firstCheckbox">S</label>
+                            <input class="form-check-input me-1" type="checkbox" name="size" value="s" id="firstCheckbox" <%=product.size.includes('s') ? 'checked' :'' %> >
+                        </li>
+                        <li style="list-style-type: none;">
+                            <label class="form-check-label" for="secondCheckbox">M</label>
+                            <input class="form-check-input me-1" type="checkbox" name="size" value="m" id="secondCheckbox" <%=product.size.includes('m') ? 'checked' :'' %>>
+                        </li>
+                        <li style="list-style-type: none;">
+                            <label class="form-check-label" for="thirdCheckbox">L</label>
+                            <input class="form-check-input me-1" type="checkbox" name="size" value="l" id="thirdCheckbox" <%=product.size.includes('l') ? 'checked' :'' %>>
+                        </li>
+                        <li style="list-style-type: none;">
+                            <label class="form-check-label" for="thirdCheckbox">XL</label>
+                            <input class="form-check-input me-1" type="checkbox" name="size" value="xl" id="thirdCheckbox" <%=product.size.includes('xl') ? 'checked' :'' %>>
+                        </li>
+                    </ul>
+                </div>
+
+              
+                <!-- Product deception -->
+                <div class="form-group">
+                    <label for="deception">Decption:</label>
+                    <input type="text" class="form-control" name="deception" placeholder="Enter product deception" value="<%=product.deception%>"/>
+                </div>
+
+                <!-- Product image -->
+                <div class="form-group">
+                    <label for="Image">Select image:</label>
+                    <input type="file" class="form-control" name="photo" multiple />
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit" class="btn btn-primary">Submit</button>
+            </form>
+        </div>
+        <%- include('./common/footer')%>
+  

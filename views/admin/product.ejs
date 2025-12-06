@@ -1,0 +1,80 @@
+<%- include('./common/head')%>
+    <%- include('./common/header')%>
+            <!-- Table Start -->
+            <div class="container-fluid pt-4 px-4">
+                <div class="row g-4">
+                    <div class="col-12">
+                       <%if(!data.length>0){%> 
+                      <%if(massage.length>0){%>
+                            <div class="m-2 py-2 bg-light rounded text-center">
+                                <h5><%=massage%></h5>
+                            </div>
+                            <%}%>
+                        <div class="bg-light rounded h-100 p-4">
+                            <h6 class="mb-4">All Blog Table</h6>
+                            <div class="table-responsive">
+                                <table class="table">
+                                    <thead>
+                                        <tr class="text-center">
+                                            <th scope="col">No</th>
+                                            <th scope="col">Name</th>
+                                            <th scope="col">Price</th>
+                                            <th scope="col">Color</th>
+                                            <th scope="col">Size</th>
+                                            <th scope="col">Decption</th>
+                                            <th scope="col">image</th>
+                                            <th scope="col">date</th>
+                                            <th colspan="2">Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <%let n=1%>
+                                        <%for(let i of product){%>
+                                        <tr class="text-center">
+                                            <th scope="row">
+                                                <%=n++%>
+                                            </th>
+                                            <td>
+                                                <%=i.name%>
+                                            </td>
+                                            <td>
+                                                <%=i.price%>
+                                            </td>
+                                            <td>
+                                                <%=i.color%>
+                                            </td>
+                                            <td>
+                                                <%=i.size%>
+                                            </td>
+                                            <td>
+                                                <%=i.deception%>
+                                            </td>
+                                            <td>
+                                                <% i.photo.forEach((photo) => { %>
+                                                    <img src="/<%=photo%>" alt="" width="50px" height="50px" style="border-radius:0px;">
+                                                <% }) %>
+                                            </td>
+                                            <td>
+                                                <%=new Date(i.date).toLocaleDateString()%>
+                                            </td>
+                                            <td><a type="button" class="btn btn-warning" href="/admin/edit/<%=i.id%>"><i
+                                                        class="fa-solid fa-pen-to-square"></i></a></td>
+                                            <td><a type="button" class="btn btn-danger" href="/admin/delete/<%=i._id%>"><i
+                                                        class="fa-solid fa-trash"></i></a></td>
+                                        </tr>
+                                        <%}%>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <%}else{%>
+                        <div class="m-2 py-2 bg-light rounded text-center">
+                            <h5>No Blog Data</h5>
+                        </div>
+                        <%}%>
+                    </div>
+                </div>
+            </div>
+            <!-- Table End -->
+            <%- include('./common/footer')%>
+            

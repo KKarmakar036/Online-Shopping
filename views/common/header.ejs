@@ -1,0 +1,120 @@
+<body>
+  <%if(!data){%>
+  <div class="hero_area">
+    <!-- header section strats -->
+    <header class="header_section">
+      <div class="container-fluid">
+        <nav class="navbar navbar-expand-lg custom_nav-container">
+          <a class="navbar-brand" href="/">
+            <img src="images/logo.png" alt="" /><span>
+              Zezmon
+            </span>
+          </a>
+
+          <div class="navbar-collapse" style="display: flex; align-items: center;">
+            <div class="container" >
+              <div class=" mr-auto flex-column flex-lg-row align-items-center">
+                <ul class="navbar-nav justify-content-end ">
+                  <div class=" d-none d-lg-flex">
+                    <li class="nav-item">
+                      <a class="nav-link" href="/login">
+                        Login
+                      </a>
+                    </li>
+                    <li class="nav-item">
+                      <a class="nav-link" href="/register">
+                        Register
+                      </a>
+                    </li>
+                  </div>
+                </ul>
+              </div>
+            </div>
+            <div class="custom_menu-btn">
+              <button onclick="openNav()"></button>
+            </div>
+            <div id="myNav" class="overlay">
+              <a href="javascript:void(0)" class="closebtn" onclick="closeNav()">&times;</a>
+              <div class="overlay-content">
+                <a href="/">HOME</a>
+                <a href="/register">Register</a>
+                <a href="/login">Login</a>
+              </div>
+            </div>
+          </div>
+        </nav>
+      </div>
+    </header>
+    <%}else{%>
+      <div class="hero_area">
+        <!-- header section strats -->
+        <header class="header_section">
+          <div class="container-fluid">
+            <nav class="navbar navbar-expand-lg custom_nav-container">
+              <a class="navbar-brand" href="/product">
+                <img src="/<%=data.photo%>" alt="" style="border-radius: 10px;"  />
+              </a>
+              <div class="navbar-collapse" id="">
+                <div class="container">
+                  <div class=" mr-auto flex-column flex-lg-row align-items-center">
+                    <ul class="navbar-nav justify-content-between ">
+                      <div class="d-none d-lg-flex">
+                        <li class="nav-item">
+                          <a class="nav-link">
+                           </a>
+                        </li>
+                        <li class="nav-item">
+                          <a class="nav-link">
+                            
+                          </a>
+                        </li>
+                      </div>
+                      <div class=" d-none d-lg-flex">
+                        <li class="nav-item">
+                          <a class="nav-link">
+                            <%=data.name%>
+                          </a>
+                        </li>
+                        <li class="nav-item">
+                          <a class="nav-link" href="/product">
+                            Product
+                          </a>
+                        </li>
+                        <li class="nav-item">
+                          <a class="nav-link" href="/logout">
+                            LOGOUT
+                          </a>
+                        </li>
+                      </div>
+                    </ul>
+                  </div>
+                </div>
+    
+                <div class="custom_menu-btn">
+                  <button onclick="openNav()"></button>
+                </div>
+                <div id="myNav" class="overlay">
+                  <a href="javascript:void(0)" class="closebtn" onclick="closeNav()">&times;</a>
+                  <div class="overlay-content">
+                    <a href=""><%=data.name%></a>
+                    <a href="/product">PRODUCTS</a>
+                    <a href="/logout">LOGOUT</a>
+                  </div>
+                </div>
+              </div>
+            </nav>
+          </div>
+        </header>
+        <!-- end header section -->
+      </div>
+      <style>
+        @media screen and (max-width:567px){
+          header nav .p_name{
+            font-size: 14px;
+          }
+        }
+      </style>
+      
+      <%}%>
+    <!-- end header section -->
+    

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <!-- Basic -->
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <!-- Mobile Metas -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+  <!-- Site Metas -->
+  <meta name="keywords" content="" />
+  <meta name="description" content="" />
+  <meta name="author" content="" />
+
+  <title><%=title%></title>
+
+  <!-- bootstrap core css -->
+  <link rel="stylesheet" type="text/css" href="/css/bootstrap.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+  <!-- fonts style -->
+  <link href="https://fonts.googleapis.com/css?family=Dosis:400,500|Poppins:400,700&display=swap" rel="stylesheet" />
+  <!-- Custom styles for this template -->
+  <link href="/css/style.css" rel="stylesheet" />
+  <!-- responsive style -->
+  <link href="/css/responsive.css" rel="stylesheet" />
+  <link rel="shortcut icon" href="../../assets/images/favicon.png" />
+</head>
+
+<body class="sub_page">
+  <%- include('./common/header')%>
+  <style>
+    .heading_container{
+        text-align: center;
+        padding: 2%;
+    }
+    .details_card{
+        padding: 5%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    .card_img{
+        display: flex;
+        align-items: center;
+        justify-content: space-around;
+        width: 100%;
+        padding: 10px;
+        gap:10px;
+    }
+    .card_img img{
+        width: 200px;
+        height: 200px;
+    }
+    .card{
+        text-transform: capitalize;
+    }
+    @media screen and (max-width:767px) {
+        .card_img{
+            flex-wrap: wrap;
+        }
+        .card_img img{
+            width: 150px;
+            height: 150px;
+        }
+        h2{
+            font-size: 30px;
+        }
+    }
+    @media screen and (max-width:567px) {
+        .card_img img{
+            width: 100px;
+            height: 100px;
+        }
+        h2{
+            font-size: 23px;
+        }
+    }
+  </style>
+  <!-- products section -->
+  <div class="heading_container">
+    <h2>
+       Products Details In Store
+    </h2>
+  </div>
+    <section class="details_card">
+        <div class="card" style="width: auto; box-shadow: rgba(11, 8, 149, 0.24) 0px 3px 8px;">
+            <div class="card_img">
+                <%product.photo.forEach((value)=>{%>
+                    <img src="/<%=value%>"  alt="...">
+                <%})%>
+            </div>
+            <div class="card_body p-3">
+              <h4 class="card-title"><%=product.name%></h4>
+              <p class="card-text"><%=product.deception%></p>
+            </div>
+            <ul class="list-group list-group-flush">
+              <li class="list-group-item">Price : <%=product.price%></li>
+              <li class="list-group-item">Color : <%=product.color%></li>
+              <li class="list-group-item">Size : <%=product.size%></li>
+              <li class="list-group-item">Date : <%=product.date%></li>
+            </ul>
+          </div>
+    </section>
+
+<%- include('./common/footer')%>
